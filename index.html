@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeidstid | Innherred moped og MC AS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="IMM_logo_ny.png" alt="Logo for Innherred moped og MC AS" class="logo">
+    <div class="klokke" id="klokke">00:00</div>
+  </header>
+
+  <main>
+    <h1>Hei! Hold kortet ditt mot leseren</h1>
+    <p class="hjelp">Kortleseren står til høyre for skjermen.</p>
+
+    <button class="knapp kort" id="kortKnapp">Les kort</button>
+
+    <section id="valg" hidden>
+      <h2 id="hilsen">Hei, Ola!</h2>
+      <div class="knapper">
+        <button class="knapp inn" id="innKnapp">Kom på jobb</button>
+        <button class="knapp ut" id="utKnapp">Gå hjem</button>
+      </div>
+    </section>
+
+    <p class="melding" id="melding" aria-live="polite"></p>
+
+    <section class="i-dag">
+      <h2>Registrert i dag</h2>
+      <ul id="liste"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#">Hjelp</a>
+    <a href="#">Mine timer</a>
+    <a href="#">Leder</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

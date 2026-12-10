@@ -1,0 +1,97 @@
+/* Farger fra logoen: rød, svart og hvit. God kontrast for svaksynte. */
+body {
+  margin: 0;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 20px;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background: #ffffff;
+  border-bottom: 8px solid #c8102e;
+}
+
+.logo {
+  height: 100px;
+}
+
+.klokke {
+  color: #1a1a1a;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.hjelp {
+  color: #444444;
+}
+
+.knapper {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Store knapper som er lette å treffe */
+.knapp {
+  font-size: 28px;
+  padding: 25px 40px;
+  border: 4px solid #1a1a1a;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.inn  { background: #1e7d32; }
+.ut   { background: #c62828; }
+.kort { background: #1a1a1a; font-size: 20px; padding: 15px 25px; }
+
+/* Oppgave 2c: knappen lyser opp når musa er over (og med tastatur) */
+.knapp:hover,
+.knapp:focus {
+  background: #ffd600;
+  color: #000000;
+  border-color: #000000;
+  transform: scale(1.08);
+  outline: 4px solid #000000;
+}
+
+.melding {
+  font-size: 26px;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+.i-dag ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px;
+  background: #eeeeee;
+}
+
+footer a {
+  color: #c8102e;
+  font-weight: bold;
+}
+
+footer a:hover,
+footer a:focus {
+  background: #ffd600;
+}
