@@ -18,3 +18,7 @@ Prototype av forsiden til en webapplikasjon der de ansatte registrerer når de k
 
 ## Universell utforming
 Store knapper, god kontrast, tekst på knappene, alt-tekst på logoen og aria-live så skjermleser leser opp meldingen.
+
+## Presentasjon
+
+Hele besvarelsen som en visuell side, med video: https://danyloyo.github.io/imm-timeregistrering/presentasjon/

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMM AS tverrfaglig oppgave</title>
+<meta name="claude:search" content="Besvarelse av en tverrfaglig IT-oppgave om et moped- og MC-firma, satt opp som en visuell side med blokker. Viser nettverksvalg mellom to butikker med tegning, sikring av journaler med risikotabell og risikomatrise, wireframes og prototype for timeregistrering og en brukerveiledning med skjermbilder og en kort video. Ligner en illustrert skolerapport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday school report, clear and confident
+   IDEA a workshop service sheet from the MC shop: black header, red stripe, numbered job blocks
+   PICTURE drawing of the two shops joined by a buried fiber line, 73 m
+   COLOUR white ground, black #141414, IMM red #d4211b, asphalt grey #e9e9e7, green/red for knapper
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT black band with title and nav, then one block per task; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--soft:light-dark(#555,#b5b5b5);--panel:light-dark(#f3f3f1,#1d1d1d);--line:light-dark(#dcdcd8,#333);--red:#d4211b;--redsoft:light-dark(#fbe4e3,#3a1514);--green:#1f8a3c;--greensoft:light-dark(#e2f3e6,#14301c);--yel:light-dark(#fff3b0,#3b3410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:24px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:#141414;color:#fff;border-bottom:8px solid var(--red);padding-bottom:26px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.top img{width:220px;background:#fff;border-radius:10px;padding:10px 14px}
+.top p{color:#cfcfcf;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.links a.ghost{background:transparent;border:2px solid #fff}
+nav{position:sticky;top:0;z-index:5;background:#141414;border-bottom:1px solid #333}
+nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
+.scroll{overflow-x:auto}
+.task{border-top:1px solid var(--line)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-family:"Barlow Condensed";font-weight:700;font-size:20px;padding:2px 12px;border-radius:6px;margin-bottom:10px}
+.lead{font-size:18px;color:var(--soft);margin-top:10px}
+.fig{position:relative;min-height:300px;background:var(--panel);border-radius:14px;margin:22px 0;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Barlow,sans-serif}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:flex;flex-direction:column}
+.opt.win{border-color:var(--red);background:var(--redsoft)}
+.opt h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.opt .badge{font-family:Barlow;font-size:13px;font-weight:700;background:var(--red);color:#fff;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.opt ul{margin:6px 0 0;padding:0;list-style:none;font-size:15.5px}
+.opt li{padding:3px 0 3px 22px;position:relative}
+.opt li::before{position:absolute;left:0;font-weight:700}
+.opt li.p::before{content:"+";color:var(--green)}
+.opt li.m::before{content:"−";color:var(--red)}
+.choice{margin-top:18px;background:#141414;color:#fff;border-radius:12px;padding:20px 22px;border-left:8px solid var(--red)}
+.choice p{max-width:none;margin:0}
+.choice b{color:#ff8a84}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.box{background:var(--panel);border-radius:12px;padding:18px 20px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:5px 0}
+.gdpr{background:var(--yel);border-radius:12px;padding:14px 18px;margin:16px 0;max-width:none}
+.risk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--panel)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc{display:inline-block;min-width:32px;text-align:center;border-radius:6px;font-weight:700;padding:1px 6px;color:#fff}
+.matrix{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,64px) 26px;gap:4px;font-size:13px}
+.matrix .c{border-radius:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;padding:4px}
+.matrix .ax{display:flex;align-items:center;justify-content:center;color:var(--soft);font-weight:600}
+.dot{width:26px;height:26px;border-radius:50%;background:#141414;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border-radius:12px;padding:16px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+figure{margin:0}
+figure img{border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:15px;margin-top:8px;color:var(--soft)}
+figcaption b{color:var(--ink)}
+.side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.uu{list-style:none;padding:0;margin:0}
+.uu li{padding:9px 0 9px 34px;border-bottom:1px solid var(--line);position:relative}
+.uu li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;border-radius:5px;background:var(--green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 0h16a2 2 0 012 2v16a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2zm6 14l8-8-1.5-1.5L8 11 5.5 8.5 4 10z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 0h16a2 2 0 012 2v16a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2zm6 14l8-8-1.5-1.5L8 11 5.5 8.5 4 10z'/%3E%3C/svg%3E") center/contain no-repeat}
+.law{margin-top:14px;font-weight:600}
+pre{background:#141414;color:#f1f1f1;border-radius:12px;padding:18px 20px;font:15px/1.5 ui-monospace,Consolas,monospace;margin:0;overflow-x:auto}
+.k{color:#ff8a84}.v{color:#ffe066}
+.demo{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.knapp{font:700 20px Barlow;color:#fff;border:0;border-radius:12px;padding:16px 26px;min-height:56px;cursor:pointer;transition:transform .15s}
+.knapp.g{background:var(--green)}.knapp.r{background:var(--red)}
+.knapp:hover,.knapp:focus{background:#ffd600;color:#000;transform:scale(1.08);outline:4px solid #000}
+.guide{display:grid;gap:16px;margin-top:18px}
+.gstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;background:var(--panel);border-radius:14px;padding:16px}
+.gstep .t{display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.gstep.home .num{background:var(--red)}
+.gstep.come .num{background:var(--green)}
+.phase{font-family:"Barlow Condensed";font-weight:800;font-size:26px;margin-top:18px;display:flex;align-items:center;gap:10px}
+.phase i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.tips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.src{columns:2;gap:30px;padding-left:20px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{background:#141414;color:#aaa;font-size:14px}
+@media(max-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.risk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.top img{width:170px}.opts,.two,.plan,.wf,.side,.gstep,.tips{grid-template-columns:minmax(0,1fr)}.src{columns:1}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}}
+@media(prefers-reduced-motion:reduce){.knapp{transition:none}#pulse{display:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Tverrfaglig oppgave, Innherred moped og MC AS</h1>
+      <p>Danylo, 2ITA, Levanger vgs. Høst 2026, gruppe 2. Nettverk, sikkerhet, Active Directory, front-end og brukerveiledning.</p>
+      <div class="links">
+        <a href="https://danyloyo.github.io/imm-timeregistrering/">Åpne prototypen</a>
+        <a class="ghost" href="https://github.com/DanyloYO/imm-timeregistrering">Koden på GitHub</a>
+      </div>
+    </div>
+    <img src="img/logo.png" alt="Logo for Innherred moped og MC AS">
+  </div>
+</header>
+<nav aria-label="Oppgaver"><div class="scroll">
+  <a href="#nettverk">1a Nettverk</a><a href="#journaler">1c Journaler</a><a href="#wireframes">2a Wireframes</a><a href="#prototype">2b Prototype</a><a href="#hover">2c Hover</a><a href="#veiledning">3 Veiledning</a><a href="#video">Video</a><a href="#kilder">Kilder</a>
+</div></nav>
+
+<section class="band" id="nettverk"><div class="wrap">
+  <span class="tag">Oppgave 1a</span>
+  <h2>Jeg kobler butikkene sammen med fiber</h2>
+  <p class="lead">Det nye lokalet ligger 73 meter unna. Jeg har sett på fire måter å koble dem sammen.</p>
+  <div class="fig" style="min-height:330px"><svg id="net" role="img" aria-label="Tegning: to butikker koblet med en nedgravd fiberkabel på 73 meter, med switch og fibermodul i hver ende"></svg></div>
+  <div class="opts">
+    <div class="opt"><h3>Cat6 kabel</h3><ul><li class="p">Billig og rask</li><li class="p">Maks 100 meter, så 73 meter går</li><li class="m">Kabelen må gå ute, lyn og elektrisk støy kan lage problemer</li></ul></div>
+    <div class="opt win"><h3>Fiber <span class="badge">Mitt valg</span></h3><ul><li class="p">Veldig rask</li><li class="p">Tåler lyn og støy</li><li class="p">Holder i mange år, ingen grense på 100 meter</li><li class="m">Koster mer, vi må grave ned kabelen</li></ul></div>
+    <div class="opt"><h3>Radiolink</h3><ul><li class="p">Vi slipper å grave</li><li class="m">Må være fri sikt mellom byggene</li><li class="m">Vær kan gi dårlig signal</li><li class="m">Kan avlyttes hvis den ikke er kryptert</li></ul></div>
+    <div class="opt"><h3>VPN over internett</h3><ul><li class="p">Enkelt, vi trenger ikke grave</li><li class="m">To internett-abonnementer</li><li class="m">Tregere</li><li class="m">Avhengige av leverandøren</li></ul></div>
+  </div>
+  <div class="choice"><p><b>Mitt valg: fiber.</b> En vanlig kabel ville også gått fordi det er under 100 meter, men ute er fiber tryggere mot lyn og støy. Den er rask nok også når firmaet vokser. Det koster mer i starten, men jeg tror det lønner seg fordi vi slipper problemer senere. Begge lokalene blir da en del av det samme nettverket og det samme domenet i Active Directory.</p></div>
+</div></section>
+
+<section class="band task" id="journaler"><div class="wrap">
+  <span class="tag">Oppgave 1c</span>
+  <h2>Journalene sikres både IT-teknisk og fysisk</h2>
+  <p class="gdpr">Journalene har helseopplysninger om de ansatte. Etter GDPR er det <b>særlige kategorier personopplysninger</b>, og de må sikres ekstra godt.</p>
+  <div class="two">
+    <div class="box"><h3>IT-teknisk</h3><ul>
+      <li>Journalene ligger bare på serveren i et eget, sikkert nett. De lagres ikke på vanlige PC-er.</li>
+      <li>Bare de som trenger det får tilgang. Det styrer jeg med grupper i Active Directory: helse- og miljøarbeidere, arbeidsveiledere, ledere med personalansvar og NAV. Lager, kantine og butikk har ikke tilgang.</li>
+      <li>Tofaktor-pålogging. Man trenger passord og en kode på mobilen.</li>
+      <li>Diskene krypteres med BitLocker. Hvis noen stjeler serveren, kan de ikke lese filene.</li>
+      <li>Vi logger hvem som åpner journalene og når.</li>
+      <li>Backup hver dag, og en kopi et annet sted enn på jobben.</li>
+      <li>Skjermen låser seg etter 5 minutter. Det settes med en GPO.</li>
+    </ul></div>
+    <div class="box"><h3>Fysisk</h3><ul>
+      <li>Serveren står i et låst rom. Bare IT-ansvarlig og daglig leder har nøkkel.</li>
+      <li>Døra åpnes med NFC-kort, som de ansatte allerede har.</li>
+      <li>Skjermene i den sikre sonen kan ikke ses fra butikken.</li>
+      <li>Papirer låses inn i et skap og makuleres når de ikke trengs.</li>
+    </ul></div>
+  </div>
+  <h3 style="margin-top:30px">Risikovurdering</h3>
+  <p>S er sannsynlighet (1 til 3), K er konsekvens (1 til 3), og risiko er S ganger K.</p>
+  <div class="risk">
+    <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Risiko</th><th>S</th><th>K</th><th>S × K</th><th>Tiltak</th><th>Ansvarlig</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div><div class="matrix" id="matrix" aria-label="Risikomatrise med sannsynlighet og konsekvens"></div><p style="font-size:14px;color:var(--soft);margin-top:8px">Risikomatrise. Tallene viser til radene i tabellen.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Handlingsplan</h3>
+  <div class="plan">
+    <div class="step"><span class="num">1</span><p>Først innfører vi tofaktor-pålogging og egen AD-gruppe for journalene, fordi de har høyest risiko.</p></div>
+    <div class="step"><span class="num">2</span><p>Så setter vi opp backup og låst serverrom.</p></div>
+  </div>
+</div></section>
+
+<section class="band task" id="wireframes"><div class="wrap">
+  <span class="tag">Oppgave 2a</span>
+  <h2>Wireframes av alle fire sidene</h2>
+  <p class="lead">Jeg har laget wireframes av alle sidene i Adobe XD. Jeg har brukt grå bokser og ikke farger, fordi en wireframe bare skal vise hvor ting skal ligge.</p>
+  <div class="wf">
+    <figure><img src="img/wf1.png" alt="Wireframe av forsiden"><figcaption><b>Side 1: Forside.</b> Her kommer den ansatte når de holder kortet mot leseren. Det er bare to store knapper, Kom på jobb og Gå hjem, så det er lett å bruke.</figcaption></figure>
+    <figure><img src="img/wf2.png" alt="Wireframe av siden Mine timer"><figcaption><b>Side 2: Mine timer.</b> Den ansatte kan se timene sine for uka.</figcaption></figure>
+    <figure><img src="img/wf3.png" alt="Wireframe av ledersiden"><figcaption><b>Side 3: Leder.</b> Lederen ser hvem som er på jobb og kan laste ned timene til Excel. Denne siden krever innlogging.</figcaption></figure>
+    <figure><img src="img/wf4.png" alt="Wireframe av hjelpesiden"><figcaption><b>Side 4: Hjelp.</b> En enkel veiledning med bilder.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band task" id="prototype"><div class="wrap">
+  <span class="tag">Oppgave 2b</span>
+  <h2>Prototype av forsiden med universell utforming</h2>
+  <p class="lead">Jeg har laget forsiden i HTML, CSS og JavaScript. Filene er levert sammen med dokumentet (index.html, style.css, script.js og logoen).</p>
+  <div class="side">
+    <figure><img src="img/proto.png" alt="Skjermbilde av prototypen med to store knapper"><figcaption>Forsiden i nettleseren.</figcaption></figure>
+    <div><h3>Slik har jeg tenkt på universell utforming</h3><ul class="uu">
+      <li>Store knapper og stor tekst, så det er lett å treffe og lese.</li>
+      <li>God kontrast. Hvit tekst på grønn og rød knapp, og svart tekst på hvit bakgrunn.</li>
+      <li>Knappene har tekst og ikke bare farge. Da forstår også de som er fargeblinde hva knappene gjør.</li>
+      <li>Logoen har alt-tekst, så en skjermleser kan lese den opp.</li>
+      <li>Meldingen "Takk!" blir lest opp av skjermleser fordi jeg bruker aria-live.</li>
+      <li>Få ting på skjermen og enkelt språk. Det er viktig fordi mange ansatte har diagnoser, for eksempel dysleksi.</li>
+      <li>Man kan også bruke tastaturet (Tab) i stedet for mus.</li>
+    </ul><p class="law">Etter likestillings- og diskrimineringsloven må nettsider og apper ha universell utforming.</p></div>
+  </div>
+</div></section>
+
+<section class="band task" id="hover"><div class="wrap">
+  <span class="tag">Oppgave 2c</span>
+  <h2>Knappene lyser opp når musa er over dem</h2>
+  <p class="lead">Når man holder musa over en knapp, blir knappen gul, litt større og får en tykk svart kant. Det hjelper svaksynte å se hvilken knapp de er på. Jeg har brukt både :hover og :focus, så det virker også med tastatur.</p>
+  <div class="side">
+    <div>
+<pre><span class="k">.knapp:hover</span>,
+<span class="k">.knapp:focus</span> {
+  background: <span class="v">#ffd600</span>;
+  color: <span class="v">#000</span>;
+  transform: <span class="v">scale(1.08)</span>;
+  outline: <span class="v">4px solid #000</span>;
+}</pre>
+      <p style="margin-top:16px"><b>Prøv selv:</b> hold musa over eller trykk Tab.</p>
+      <div class="demo"><button class="knapp g" type="button">Kom på jobb</button><button class="knapp r" type="button">Gå hjem</button></div>
+    </div>
+    <figure><img src="img/hover.png" alt="Knappen Kom på jobb er gul med svart kant når musa er over"><figcaption>Knappen Kom på jobb når musa er over den.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band task" id="veiledning"><div class="wrap">
+  <span class="tag">Oppgave 3</span>
+  <h2>Brukerveiledning: slik registrerer du deg på jobb</h2>
+  <div class="phase"><i style="background:var(--green)"></i>Når du kommer på jobb</div>
+  <div class="guide">
+    <div class="gstep come"><div class="t"><span class="num">1</span><p>Gå til PC-en ved inngangen. Hold kortet ditt mot leseren til høyre for skjermen.</p></div><img src="img/s1.png" alt="Skjermen ber deg holde kortet mot leseren"></div>
+    <div class="gstep come"><div class="t"><span class="num">2</span><p>Navnet ditt kommer opp. Trykk på den grønne knappen <b>Kom på jobb</b>.</p></div><img src="img/s2.png" alt="Navnet vises og den grønne knappen er markert"></div>
+    <div class="gstep come"><div class="t"><span class="num">3</span><p>Nå står det "Takk!" og klokkeslettet. Da er du registrert.</p></div><img src="img/s3.png" alt="Meldingen Takk med klokkeslett"></div>
+  </div>
+  <div class="phase"><i style="background:var(--red)"></i>Når du går hjem</div>
+  <div class="guide">
+    <div class="gstep home"><div class="t"><span class="num">1</span><div><p>Hold kortet mot leseren igjen.</p><p>Trykk på den røde knappen <b>Gå hjem</b>.</p><p>Sjekk at det står "Takk!".</p></div></div><img src="img/s4.png" alt="Den røde knappen Gå hjem er markert"></div>
+  </div>
+  <div class="tips">
+    <div class="box"><h3>Se timene dine</h3><p>Trykk på Mine timer nederst på skjermen. Der ser du timene for hele uka.</p></div>
+    <div class="box"><h3>Har du glemt kortet eller trykket feil?</h3><p>Si fra til lederen din eller IT-ansvarlig. Vi retter det for deg.</p></div>
+  </div>
+</div></section>
+
+<section class="band task" id="video"><div class="wrap">
+  <span class="tag">Ekstra</span>
+  <h2>Videoveiledning med tale og teksting</h2>
+  <p class="lead">En kort video som viser hvordan man bruker prototypen. Den har norsk tale og tekst nederst, så den passer også for de som hører dårlig.</p>
+  <video src="img/veiledning.mp4" controls preload="metadata" style="width:100%;border-radius:12px;margin-top:16px;background:#000"></video>
+</div></section>
+
+<section class="band task" id="kilder"><div class="wrap">
+  <h2>Kilder</h2>
+  <ul class="src" style="margin-top:14px">
+    <li>Datatilsynet: Særlige kategorier personopplysninger. <a href="https://www.datatilsynet.no">datatilsynet.no</a></li>
+    <li>Uutilsynet: Regelverk for universell utforming av IKT. <a href="https://www.uutilsynet.no">uutilsynet.no</a></li>
+    <li>Microsoft Learn: Active Directory Domain Services Overview. <a href="https://learn.microsoft.com">learn.microsoft.com</a></li>
+    <li>NSM: Grunnprinsipper for IKT-sikkerhet. <a href="https://nsm.no">nsm.no</a></li>
+    <li>MDN Web Docs: :hover og :focus. <a href="https://developer.mozilla.org">developer.mozilla.org</a></li>
+    <li>Undervisningsmateriell fra faget (AD_intro).</li>
+  </ul>
+</div></section>
+<footer class="band"><div class="wrap">Innherred moped og MC AS, tverrfaglig oppgave høst 2026, gruppe 2.</div></footer>
+
+<script>
+{
+const risks=[
+  ["Phishing: en ansatt gir bort passordet",3,3,"Tofaktor-pålogging og kort kurs for alle ansatte","IT-ansvarlig"],
+  ["Feil person får se helseopplysninger",2,3,"Egen AD-gruppe, sjekke tilganger hver måned, logging","IT-ansvarlig"],
+  ["Serveren krasjer og data blir borte",2,3,"Backup hver dag, teste at backup virker","IT-ansvarlig"],
+  ["Innbrudd, serveren blir stjålet",1,3,"Låst rom og kryptering","Daglig leder"]
+];
+const col=v=>v>=7?"#d4211b":v>=4?"#e88a1a":"#1f8a3c";
+document.getElementById("rows").innerHTML=risks.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Risiko">${r[0]}</td><td class="n" data-l="S">${r[1]}</td><td class="n" data-l="K">${r[2]}</td><td class="n" data-l="S × K"><span class="sc" style="background:${col(r[1]*r[2])}">${r[1]*r[2]}</span></td><td data-l="Tiltak">${r[3]}</td><td data-l="Ansvarlig">${r[4]}</td></tr>`).join("");
+let m="";
+for(let s=3;s>=1;s--){
+  m+=`<div class="ax">${s}</div>`;
+  for(let k=1;k<=3;k++){
+    const v=s*k,dots=risks.map((r,i)=>r[1]===s&&r[2]===k?`<span class="dot">${i+1}</span>`:"").join("");
+    m+=`<div class="c" style="background:color-mix(in srgb,${col(v)} 35%,transparent)">${dots}</div>`;
+  }
+}
+m+=`<div class="ax">S</div><div class="ax">K 1</div><div class="ax">K 2</div><div class="ax">K 3</div>`;
+document.getElementById("matrix").innerHTML=m;
+
+const s=document.getElementById("net");
+const shop=(x,w,y,label)=>`
+  <rect x="${x}" y="${y}" width="${w}" height="${110}" rx="6" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+  <polygon points="${x-10},${y} ${x+w/2},${y-46} ${x+w+10},${y}" fill="#141414"/>
+  <rect x="${x}" y="${y+6}" width="${w}" height="18" fill="#d4211b"/>
+  <rect x="${x+w*0.12}" y="${y+40}" width="${w*0.3}" height="34" rx="3" fill="#cfe3f2" stroke="#141414" stroke-width="2"/>
+  <rect x="${x+w*0.58}" y="${y+40}" width="${w*0.28}" height="70" rx="3" fill="#8a8a86" stroke="#141414" stroke-width="2"/>
+  <text x="${x+w/2}" y="${y-56}" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">${label}</text>
+`;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,small=W<520;
+  const bw=Math.min(170,W*0.26),pad=Math.max(16,W*0.05),gy=H*0.56,by=gy-110;
+  const ax=pad,bx=W-pad-bw;
+  const x1=ax+bw*0.7,x2=bx+bw*0.3,ty=gy+34;
+  s.innerHTML=`
+  <rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="#8b6a4a" opacity=".35"/>
+  <rect x="0" y="${gy}" width="${W}" height="6" fill="#5d8a3a"/>
+  ${shop(ax,bw,by,"Butikken i dag")}
+  ${shop(bx,bw,by,"Nytt lokale")}
+  <text x="${x1-10}" y="${gy+24}" text-anchor="end" font-size="14" fill="var(--ink)">switch + SFP</text>
+  <text x="${x2+10}" y="${gy+24}" text-anchor="start" font-size="14" fill="var(--ink)">switch + SFP</text>
+  <path d="M${x1} ${gy-2} V${ty} H${x2} V${gy-2}" fill="none" stroke="#141414" stroke-width="9" stroke-linejoin="round"/>
+  <path id="fl" d="M${x1} ${gy-2} V${ty} H${x2} V${gy-2}" fill="none" stroke="#ff8a1e" stroke-width="5" stroke-linejoin="round"/>
+  <circle id="pulse" r="6" fill="#fff59a"><animateMotion dur="2.4s" repeatCount="indefinite" path="M${x1} ${gy-2} V${ty} H${x2} V${gy-2}"/></circle>
+  <line x1="${x1}" y1="${ty+24}" x2="${x2}" y2="${ty+24}" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="${x1}" y1="${ty+16}" x2="${x1}" y2="${ty+32}" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="${x2}" y1="${ty+16}" x2="${x2}" y2="${ty+32}" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="${(x1+x2)/2}" y="${ty+50}" text-anchor="middle" font-weight="700" font-size="${small?16:20}" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:5px">73 meter fiber, gravd ned</text>
+  <text x="${(x1+x2)/2}" y="${by+20}" text-anchor="middle" font-size="${small?13:15}" fill="var(--soft)">${small?"ett nettverk, VLAN":"ett nettverk og ett AD-domene, delt opp med VLAN"}</text>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
